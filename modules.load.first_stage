@@ -11,10 +11,8 @@ dcc_v2.ko
 dispcc-kalama.ko
 gcc-kalama.ko
 gh_ctrl.ko
-gh_virt_wdt.ko
 gunyah.ko
 mem_buf.ko
-mem-hooks.ko
 memory_dump_v2.ko
 msm_qmp.ko
 nvme.ko

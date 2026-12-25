@@ -24,7 +24,6 @@ gpucc-kalama.ko
 haptic.ko
 hdmi_dlkm.ko
 horae_shell_temp.ko
-hung_task_enh.ko
 hvc_gunyah.ko
 i3c-master-msm-geni.ko
 ipa_clientsm.ko
@@ -99,7 +98,6 @@ q6_dlkm.ko
 qbt_handler.ko
 qca_cld3_kiwi_v2.ko
 qcedev-mod_dlkm.ko
-qcom_edac.ko
 qcom-hv-haptics.ko
 qcom_lpm.ko
 qcom-pon.ko

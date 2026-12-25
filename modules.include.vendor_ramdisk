@@ -94,7 +94,6 @@ qcom_spss.ko
 qcom_sysmon.ko
 qcom-vadc-common.ko
 qcom_va_minidump.ko
-qcom_wdt_core.ko
 qmi_helpers.ko
 qnoc-qos.ko
 qpnp-power-on.ko
@@ -105,7 +104,6 @@ redriver.ko
 regmap-spmi.ko
 repeater.ko
 rproc_qcom_common.ko
-sched-walt.ko
 secure_buffer.ko
 slimbus.ko
 smem.ko

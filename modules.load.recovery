@@ -77,7 +77,6 @@ pm8941-pwrkey.ko
 pmic-pon-log.ko
 policy_engine.ko
 qbt_handler.ko
-qcom_edac.ko
 qcom-hv-haptics.ko
 qcom_lpm.ko
 qcom-pon.ko
