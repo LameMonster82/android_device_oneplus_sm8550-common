@@ -150,6 +150,7 @@ ro.hardware.keystore_desede=true
 debug.c2.use_dmabufheaps=1
 debug.stagefright.c2inputsurface=-1
 vendor.media.omx=0
+vendor.oplus.dolbyvision.encode=1
 
 # Netflix
 ro.netflix.bsp_rev=Q8550-36432-1

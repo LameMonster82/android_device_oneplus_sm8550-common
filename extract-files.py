@@ -63,6 +63,37 @@ def blob_fixup_graphic_buffer_size(
                 f.write(b'\x00\xa6\x81\x52')  # AArch64 mov w0, #0xd30
 
 
+def blob_fixup_graphic_buffer_new_size(
+    ctx: BlobFixupCtx,
+    file: File,
+    file_path: str,
+    *args,
+    **kwargs,
+):
+    # Like blob_fixup_graphic_buffer_size, but leaves 0x100 alone unless it is
+    # the size passed to operator new, as it is also used as a gralloc usage
+    pending = None
+    for line in run_cmd(
+        [
+            llvm_objdump_path,
+            '--disassemble-all',
+            file_path,
+        ]
+    ).splitlines():
+        line = line.split(maxsplit=5)
+        if len(line) < 5:
+            continue
+
+        offset, _, instruction, register, value = line[:5]
+        if pending and instruction == 'bl' and '<_Znwm@plt>' in line:
+            with open(file_path, 'rb+') as f:
+                f.seek(pending)
+                f.write(b'\x00\xa6\x81\x52')  # AArch64 mov w0, #0xd30
+        pending = None
+        if instruction == 'mov' and register[:-1] == 'w0' and value == '#0x100':
+            pending = int(offset[:-1], 16)
+
+
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
@@ -117,6 +148,10 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .add_needed('libcodec2_shim.so')
         .call(blob_fixup_graphic_buffer_size)
+        .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
+    'odm/lib64/c2.dolby.hevc.enc.so': blob_fixup()
+        .add_needed('libcodec2_shim.so')
+        .call(blob_fixup_graphic_buffer_new_size)
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
     'odm/lib64/libdolbydecoderprocessor.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so'),
